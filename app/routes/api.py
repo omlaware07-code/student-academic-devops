@@ -4,6 +4,13 @@ from database.db import db
 
 api_bp = Blueprint("api", __name__)
 
+@api_bp.before_request
+def validate_json():
+    if request.method == "POST":
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or not all(isinstance(v, str) for v in data.values()):
+            return jsonify(error="Send a JSON object with text values"), 400
+
 @api_bp.get("/health")
 def health():
     return jsonify(status="UP", service="Student Academic Platform", version="1.0.0")

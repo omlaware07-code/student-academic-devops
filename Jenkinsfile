@@ -47,5 +47,8 @@ pipeline {
                     . .venv/bin/activate
                     mkdir -p reports
                     python -m pytest -v tests
-
-
+                '''
+            }
+        }
+    }
+}
